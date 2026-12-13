@@ -60,7 +60,9 @@ const tripsAddTrip = async (req, res) => {
   const q = await newTrip.save();
 
   if (!q) {
-    return res.status(400).json(err);
+    return res.status(400).json({
+      message: "Trip not found",
+    });
   } else {
     return res.status(201).json(q);
   }
@@ -73,6 +75,12 @@ const tripsUpdateTrip = async (req, res) => {
   // Uncomment for debugging
   console.log(req.params);
   console.log(req.body);
+
+  const existingTrip = await Model.findOne({
+    code: req.params.tripCode,
+  }).exec();
+
+  console.log("Existing trip:", existingTrip);
 
   const q = await Model.findOneAndUpdate(
     { code: req.params.tripCode },
@@ -89,7 +97,9 @@ const tripsUpdateTrip = async (req, res) => {
   ).exec();
 
   if (!q) {
-    return res.status(400).json(err);
+    return res.status(400).json({
+      message: "Trip not found",
+    });
   } else {
     return res.status(201).json(q);
   }
