@@ -1,4 +1,4 @@
-# Travlr Getaways – CS 465 Final Project
+# Travlr Getaways - CS 465 Final Project
 
 ## Project Overview
 
